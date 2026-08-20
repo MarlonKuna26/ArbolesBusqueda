@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Árboles - Búsqueda IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Panel Lateral: Controles y Estadísticas -->
+        <aside class="sidebar">
+            <h1 class="logo">Proyecto de Búsqueda</h1>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 24px; font-weight: 600;">Inteligencia Artificial</p>
+            
+            <div class="control-panel">
+                <h2>Configuración</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <div>
+                        <label style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Inicio Fila (0-9):</label>
+                        <input type="number" id="inicio-fila" value="0" min="0" max="9" style="width: 100%; padding: 6px; border-radius: 4px; background: #f8fafc; color: var(--text-main); border: 1px solid var(--border);">
+                    </div>
+                    <div>
+                        <label style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Inicio Col (0-19):</label>
+                        <input type="number" id="inicio-col" value="0" min="0" max="19" style="width: 100%; padding: 6px; border-radius: 4px; background: #f8fafc; color: var(--text-main); border: 1px solid var(--border);">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <div>
+                        <label style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Meta Fila (0-9):</label>
+                        <input type="number" id="meta-fila" value="9" min="0" max="9" style="width: 100%; padding: 6px; border-radius: 4px; background: #f8fafc; color: var(--text-main); border: 1px solid var(--border);">
+                    </div>
+                    <div>
+                        <label style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Meta Col (0-19):</label>
+                        <input type="number" id="meta-col" value="19" min="0" max="19" style="width: 100%; padding: 6px; border-radius: 4px; background: #f8fafc; color: var(--text-main); border: 1px solid var(--border);">
+                    </div>
+                </div>
+
+                <h2>Selecciona un Método</h2>
+                <div class="button-group">
+                    <button class="method-btn" data-method="dfs">DFS (Profundidad)</button>
+                    <button class="method-btn" data-method="bfs">BFS (Anchura)</button>
+                    <button class="method-btn" data-method="iddfs">IDDFS (Prof. Iterativa)</button>
+                    <button class="method-btn" data-method="bidireccional">Bidireccional</button>
+                </div>
+            </div>
+
+            <div class="stats-panel" id="stats-panel" style="display: none;">
+                <h2>Estadísticas</h2>
+                <div class="stat-item">
+                    <span class="stat-label">Nodos Generados</span>
+                    <span class="stat-value" id="stat-nodos-gen">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Nodos Estériles (Memoria)</span>
+                    <span class="stat-value" id="stat-nodos-mem">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Pasos Realizados</span>
+                    <span class="stat-value" id="stat-pasos">0</span>
+                </div>
+                
+                <h3>Complejidad</h3>
+                <p class="complexity-text" id="stat-tiempo"></p>
+                <p class="complexity-text" id="stat-espacio"></p>
+                
+                <h3>Solución Óptima</h3>
+                <div class="optimal-path" id="optimal-path"></div>
+                
+                <h3>Otras Rutas Válidas</h3>
+                <div id="suboptimal-paths" style="display: flex; flex-direction: column; gap: 5px;"></div>
+            </div>
+        </aside>
+
+        <!-- Área Principal: D3 Canvas -->
+        <main class="main-content">
+            <header class="topbar">
+                <h2 id="current-method-title">Visualización Dinámica</h2>
+                <div class="controls">
+                    <label for="speed-slider">Velocidad de Animación:</label>
+                    <input type="range" id="speed-slider" min="10" max="500" value="100">
+                </div>
+            </header>
+            
+            <div id="tree-container" class="tree-container">
+                <!-- D3 inyectará el SVG aquí -->
+                <div class="placeholder-text">Selecciona un método para comenzar la simulación...</div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
