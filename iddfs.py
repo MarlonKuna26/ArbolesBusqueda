@@ -40,7 +40,7 @@ def _busqueda_con_limite(cuadricula, inicio, meta, limite):
 
         if nodo_actual.posicion == meta:
             soluciones.append(nodo_actual.reconstruir_camino())
-            continue
+            break
 
         if nodo_actual.profundidad >= limite:
             continue  # no seguimos bajando por esta rama, llegamos al limite
@@ -71,6 +71,7 @@ def busqueda_profundidad_iterativa(cuadricula, inicio, meta, limite_maximo=200):
                 "arbol": arbol,  # árbol del intento donde se encontró la solución
                 "soluciones": soluciones,
                 "mejor_solucion": mejor_solucion,
+                "pasos_hasta_objetivo": len(mejor_solucion) - 1 if mejor_solucion else 0,
                 "nodos_generados": total_nodos_generados_todos_intentos,
                 "nodos_visitados": visitados,
                 "pasos": total_pasos_todos_intentos,
@@ -85,6 +86,7 @@ def busqueda_profundidad_iterativa(cuadricula, inicio, meta, limite_maximo=200):
         "arbol": arbol,
         "soluciones": [],
         "mejor_solucion": None,
+        "pasos_hasta_objetivo": 0,
         "nodos_generados": total_nodos_generados_todos_intentos,
         "nodos_visitados": visitados,
         "pasos": total_pasos_todos_intentos,

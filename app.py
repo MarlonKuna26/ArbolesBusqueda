@@ -74,6 +74,7 @@ def buscar():
         "nodos_generados": res["nodos_generados"],
         "nodos_visitados": res["nodos_visitados"],
         "pasos": res["pasos"],
+        "pasos_hasta_objetivo": res.get("pasos_hasta_objetivo", 0),
         "complejidad_tiempo": res["complejidad_tiempo"],
         "complejidad_espacio": res["complejidad_espacio"],
         "mejor_solucion": res["mejor_solucion"],

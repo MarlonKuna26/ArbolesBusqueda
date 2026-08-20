@@ -240,6 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
         
         d3.select("#stat-nodos-mem").text(data.nodos_visitados);
         d3.select("#stat-pasos").text(data.pasos);
+        d3.select("#stat-pasos-objetivo").text(data.pasos_hasta_objetivo);
         
         document.getElementById('stat-tiempo').innerText = data.complejidad_tiempo;
         document.getElementById('stat-espacio').innerText = data.complejidad_espacio;

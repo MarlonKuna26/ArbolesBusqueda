@@ -118,6 +118,7 @@ def busqueda_bidireccional(cuadricula, inicio, meta):
         "arbol_secundario": arbol_desde_meta,  # el árbol que crece desde la meta
         "soluciones": soluciones,
         "mejor_solucion": mejor_solucion,
+        "pasos_hasta_objetivo": len(mejor_solucion) - 1 if mejor_solucion else 0,
         "nodos_generados": arbol_desde_inicio.total_nodos() + arbol_desde_meta.total_nodos(),
         "nodos_visitados": len(visitados_inicio) + len(visitados_meta),
         "pasos": pasos,

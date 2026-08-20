@@ -38,7 +38,7 @@ def busqueda_anchura(cuadricula, inicio, meta):
 
         if nodo_actual.posicion == meta:
             soluciones.append(nodo_actual.reconstruir_camino())
-            continue
+            break
 
         vecinos = cuadricula.obtener_vecinos(nodo_actual.posicion)
         for vecino_pos in vecinos:
@@ -56,6 +56,7 @@ def busqueda_anchura(cuadricula, inicio, meta):
         "arbol": arbol,
         "soluciones": soluciones,
         "mejor_solucion": mejor_solucion,
+        "pasos_hasta_objetivo": len(mejor_solucion) - 1 if mejor_solucion else 0,
         "nodos_generados": arbol.total_nodos(),
         "nodos_visitados": len(nodos_esteriles),
         "pasos": pasos,
